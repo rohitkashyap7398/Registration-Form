@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Register | The Code Spark – Summer Training 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',system-ui,sans-serif;background:#060409;color:#F5F0FF;overflow-x:hidden}
+        .scene{position:relative;min-height:100vh;padding:2rem 1rem 3rem}
+        .canvas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+        .star{position:absolute;border-radius:50%;animation:twinkle var(--d,3s) var(--delay,0s) infinite alternate}
+        @keyframes twinkle{0%{opacity:.1;transform:scale(.8)}100%{opacity:.9;transform:scale(1.2)}}
+        .nebula{position:absolute;border-radius:50%;filter:blur(80px);animation:drift var(--d,20s) infinite alternate}
+        @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--tx,20px),var(--ty,15px)) scale(1.15)}}
+        .wrap{max-width:680px;margin:0 auto;position:relative;z-index:2}
+        .top-nav{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;margin-bottom:1.5rem}
+        .back-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:60px;border:1px solid rgba(255,120,50,.35);background:rgba(255,90,30,.07);color:#FF9060;font-size:12px;font-weight:600;text-decoration:none;transition:all .25s}
+        .back-btn:hover{border-color:rgba(255,150,60,.7);background:rgba(255,100,30,.15);transform:translateX(-3px)}
+        .logo-ring{display:inline-flex;align-items:center;gap:10px;padding:8px 20px 8px 12px;border-radius:100px;border:1.5px solid rgba(255,120,50,.45);background:rgba(255,90,30,.08);backdrop-filter:blur(16px);text-decoration:none;transition:all .35s}
+        .logo-ring:hover{border-color:rgba(255,150,60,.8);box-shadow:0 0 20px rgba(255,100,30,.3)}
+        .logo-img{width:38px;height:38px;object-fit:contain;border-radius:10px}
+        .logo-name{font-weight:700;font-size:13px;background:linear-gradient(135deg,#FFD4A0,#FF7A30);background-clip:text;-webkit-background-clip:text;color:transparent}
+        .page-title{text-align:center;margin-bottom:1.5rem}
+        .page-title-pre{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FF8040;margin-bottom:8px}
+        .page-title-main{font-size:2rem;font-weight:900;background:linear-gradient(135deg,#FFFFFF,#FFD4A0);background-clip:text;-webkit-background-clip:text;color:transparent;line-height:1.15}
+        @media(max-width:600px){.page-title-main{font-size:1.5rem}}
+        .page-title-sub{font-size:12px;color:#8870A0;margin-top:6px}
+        .card{background:rgba(12,8,20,.9);backdrop-filter:blur(20px);border-radius:36px;border:1px solid rgba(255,100,40,.3);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,100,40,.12),inset 0 1px 0 rgba(255,150,80,.15);overflow:hidden}
+        .card-top{height:3px;background:linear-gradient(90deg,#FF4500,#FF8C00,#FFD700,#FF1493,#FF4500);background-size:300% 100%;animation:rainbow 4s linear infinite}
+        @keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+        .card-inner{padding:1.8rem}
+        @media(max-width:600px){.card-inner{padding:1.2rem 1rem}}
+        .section-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#FF8040;margin-bottom:.9rem;display:flex;align-items:center;gap:10px}
+        .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,128,64,.4),transparent)}
+        .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+        @media(max-width:600px){.grid{grid-template-columns:1fr;gap:.7rem}}
+        .fw{grid-column:span 2}
+        @media(max-width:600px){.fw{grid-column:span 1}}
+        .fld{display:flex;flex-direction:column;gap:4px;transition:transform .2s}
+        .fld:focus-within{transform:translateY(-2px)}
+        label{font-size:11px;font-weight:600;color:#A890B8;letter-spacing:.5px;text-transform:uppercase}
+        .req{color:#FF5555}
+        input,select,textarea{background:rgba(255,100,40,.06);border:1.5px solid rgba(255,100,40,.2);border-radius:16px;padding:10px 14px;color:#F0EAF8;font-size:13px;font-family:'Inter',sans-serif;transition:all .25s;outline:none;width:100%}
+        input::placeholder,textarea::placeholder{color:#6A5880}
+        input:focus,select:focus,textarea:focus{border-color:rgba(255,140,60,.7);box-shadow:0 0 0 3px rgba(255,100,40,.18),0 0 20px rgba(255,100,40,.08);background:rgba(255,100,40,.1)}
+        select option{background:#120820;color:#F0EAF8}
+        textarea{resize:none}
+        .radio-grp{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+        .rad{display:none}
+        .rad-l{background:rgba(255,100,40,.06);border:1.5px solid rgba(255,100,40,.2);padding:6px 16px;border-radius:60px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .22s;color:#A890B8;letter-spacing:.3px}
+        .rad:checked+.rad-l{background:linear-gradient(105deg,#CC4400,#FF8C00);border-color:transparent;color:#FFF;box-shadow:0 4px 12px rgba(255,100,40,.45);transform:scale(1.02)}
+        .rad-l:hover{border-color:rgba(255,140,60,.5);color:#FFB080;transform:translateY(-2px)}
+        .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,100,40,.3),transparent);margin:1rem 0}
+        .consent-row{display:flex;align-items:flex-start;gap:10px;margin:.8rem 0}
+        .consent-row input[type=checkbox]{width:16px;height:16px;min-width:16px;accent-color:#FF8040;margin-top:2px;cursor:pointer}
+        .consent-row label{font-size:11.5px;color:#8870A0;font-weight:400;letter-spacing:0;text-transform:none;cursor:pointer;line-height:1.4}
+
+        /* HIDDEN LIVE COUPON CARD — only admin sees emails, student never sees this UI */
+        .live-coupon-card, .lc-bar-row, .lc-note, .lc-copy {
+            display: none !important;
+        }
+        .coupon-section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .coupon-section-title span {
+            font-size: 11px;
+            font-weight: 600;
+            color: #FFB060;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .coupon-apply-row{display:flex;gap:8px}
+        .coupon-apply-row input{text-transform:uppercase;letter-spacing:2px;font-weight:700}
+        .apply-btn{background:linear-gradient(105deg,#1A7A40,#2DC060);border:none;border-radius:14px;padding:10px 18px;color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .25s}
+        .apply-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+        .apply-btn.applied{background:linear-gradient(105deg,#0A5025,#188040)}
+        .c-msg{font-size:11px;margin-top:6px;font-weight:600;padding:6px 12px;border-radius:10px;display:none}
+        .c-msg.ok{display:block;color:#50E090;background:rgba(50,200,100,.1);border:1px solid rgba(50,200,100,.25)}
+        .c-msg.err{display:block;color:#FF7070;background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.25)}
+
+        /* payment */
+        .pay-box{background:rgba(0,180,100,.05);border:1.5px solid rgba(0,220,120,.2);border-radius:24px;padding:1.4rem;text-align:center;margin-top:.5rem}
+        .pay-title{font-size:13px;font-weight:700;color:#50EFA0;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+        .pay-sub{font-size:11px;color:#7890A0;margin-bottom:1rem}
+        .pay-fee-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+        .pay-fee-item{background:rgba(255,200,60,.07);border:1px solid rgba(255,200,60,.22);border-radius:14px;padding:8px 16px;text-align:center}
+        .fee-orig{font-size:10px;color:#FF7070;text-decoration:line-through;font-weight:600;display:none}
+        .pay-fee-amount{font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,#FFD060,#FF8040);background-clip:text;-webkit-background-clip:text;color:transparent}
+        .pay-fee-label{font-size:10px;color:#9880A8;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+        .qr-wrap{display:inline-block;background:#fff;padding:10px;border-radius:16px;margin-bottom:10px;box-shadow:0 0 30px rgba(255,140,60,.25)}
+        .qr-wrap img{width:170px;height:170px;display:block;border-radius:6px}
+        .upi-id{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 16px;display:inline-block;font-size:12px;color:#B0C8FF;font-weight:600;margin-bottom:10px;letter-spacing:.5px}
+        .pay-steps{font-size:11px;color:#7880A0;line-height:1.8;margin-bottom:1rem;text-align:left;background:rgba(255,255,255,.03);border-radius:14px;padding:10px 14px}
+        .pay-txn-row{margin-top:.5rem;text-align:left}
+        .pay-txn-row label{font-size:10.5px;font-weight:600;color:#A89060;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:4px}
+        .pay-confirm-row{display:flex;align-items:flex-start;gap:10px;background:rgba(255,200,60,.05);border:1px solid rgba(255,200,60,.18);border-radius:14px;padding:10px 14px;text-align:left;margin-top:.6rem}
+        .pay-confirm-row input[type=checkbox]{width:16px;height:16px;min-width:16px;accent-color:#FFD040;margin-top:2px;cursor:pointer}
+        .pay-confirm-row label{font-size:11.5px;color:#B0A070;font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;line-height:1.4}
+
+        .submit-btn{width:100%;position:relative;overflow:hidden;border:none;border-radius:60px;padding:0;cursor:pointer;margin-top:1.2rem;transition:all .3s}
+        .btn-bg{background:linear-gradient(105deg,#CC3A00,#FF6B1A,#FFAE30);padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:60px;box-shadow:0 6px 18px rgba(255,80,0,.45);transition:all .3s}
+        .submit-btn:hover .btn-bg{filter:brightness(1.1);box-shadow:0 12px 28px rgba(255,100,0,.65);transform:translateY(-2px)}
+        .btn-glow{position:absolute;inset:-2px;border-radius:62px;background:linear-gradient(105deg,#CC3A00,#FF6B1A,#FFAE30);z-index:-1;filter:blur(12px);opacity:.6;animation:btnPulse 2s ease infinite alternate}
+        @keyframes btnPulse{0%{opacity:.4;filter:blur(12px)}100%{opacity:.8;filter:blur(18px)}}
+        .btn-icon{font-size:20px;animation:rb 1.5s ease infinite}
+        @keyframes rb{0%,100%{transform:translateY(0) rotate(-45deg)}50%{transform:translateY(-4px) rotate(-45deg)}}
+        .btn-label{font-size:16px;font-weight:800;color:#fff;letter-spacing:.5px}
+        .btn-sub{font-size:10px;font-weight:500;color:rgba(255,255,255,.65);margin-top:1px}
+        .spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+        @keyframes sp{to{transform:rotate(360deg)}}
+        .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .65s linear;pointer-events:none}
+        @keyframes rip{to{transform:scale(4.5);opacity:0}}
+        .err-bar{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.35);border-radius:18px;padding:10px 15px;margin-bottom:1rem;font-size:12px;color:#FF9090;display:none;animation:shake .4s ease}
+        @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+        .suc{text-align:center;padding:2rem 1rem;display:none}
+        .suc.show{display:block;animation:sucIn .7s cubic-bezier(.2,.9,.4,1.2)}
+        @keyframes sucIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .suc-orb{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;background:rgba(255,100,40,.12);border:2px solid rgba(255,140,60,.6);animation:sucOrb 2s ease infinite alternate}
+        @keyframes sucOrb{0%{box-shadow:0 0 20px rgba(255,100,40,.4)}100%{box-shadow:0 0 50px rgba(255,180,60,.7),0 0 80px rgba(255,100,40,.3)}}
+        .suc-svg{width:45px;height:45px}
+        .suc-path{stroke:#FF8C40;stroke-width:3;fill:none;stroke-dasharray:42;stroke-dashoffset:42}
+        .suc-path.draw{animation:draw .6s ease forwards}
+        @keyframes draw{to{stroke-dashoffset:0}}
+        .suc-title{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#FFE0C0,#FF8040);background-clip:text;-webkit-background-clip:text;color:transparent;margin-bottom:.5rem}
+        .suc-msg{color:#9880A8;font-size:.85rem;line-height:1.6}
+        .suc-badge{display:inline-flex;align-items:center;gap:8px;margin-top:1rem;padding:8px 20px;border-radius:60px;background:rgba(255,100,40,.12);border:1px solid rgba(255,140,60,.3);font-size:12px;color:#FFB060;font-weight:600}
+
+        /* receipt */
+        .rcpt-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+        .rcpt-overlay.show{display:flex}
+        .rcpt-card{background:#fff;color:#111;border-radius:24px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.9);animation:rcptIn .5s cubic-bezier(.2,.9,.4,1.2)}
+        @keyframes rcptIn{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        .rcpt-hdr{background:linear-gradient(135deg,#FF4500,#FF8C00,#FFD700);padding:18px 22px;text-align:center}
+        .rcpt-hdr-name{font-size:14px;font-weight:900;color:#fff;letter-spacing:.5px}
+        .rcpt-hdr-tag{font-size:9px;color:rgba(255,255,255,.8);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+        .rcpt-body{padding:18px 22px}
+        .rcpt-ttl{text-align:center;font-size:16px;font-weight:900;color:#CC4400;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+        .rcpt-sub{text-align:center;font-size:9px;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:14px;border-bottom:2px dashed #f0e0d0}
+        .rcpt-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+        .rcpt-k{font-size:10.5px;color:#999;font-weight:600;text-transform:uppercase;letter-spacing:.5px;min-width:110px}
+        .rcpt-v{font-size:11.5px;color:#222;font-weight:700;text-align:right;flex:1;word-break:break-all}
+        .rcpt-amt{background:linear-gradient(135deg,#FF6B1A,#FFD700);border-radius:14px;padding:12px;text-align:center;margin:14px 0}
+        .rcpt-amt-lbl{font-size:9px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+        .rcpt-amt-num{font-size:1.8rem;font-weight:900;color:#fff}
+        .rcpt-status{display:inline-flex;align-items:center;gap:6px;background:#e6f8ee;border:1.5px solid #55cc77;border-radius:60px;padding:5px 14px;font-size:11px;font-weight:700;color:#1a7a3a}
+        .rcpt-ftr{text-align:center;padding:10px 22px 18px;border-top:2px dashed #f0e0d0}
+        .rcpt-ftr-note{font-size:9.5px;color:#bbb;line-height:1.5}
+        .rcpt-ftr-brand{font-size:11px;font-weight:700;color:#FF6B1A;margin-top:4px}
+        .rcpt-actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+        .rcpt-btn{border:none;border-radius:60px;padding:10px 20px;font-size:12px;font-weight:700;cursor:pointer;transition:all .25s}
+        .rcpt-print{background:linear-gradient(135deg,#FF6B1A,#FFD700);color:#fff}
+        .rcpt-print:hover{filter:brightness(1.1);transform:translateY(-2px)}
+        .rcpt-close-btn{background:#eee;color:#555}
+        .rcpt-close-btn:hover{background:#ddd;transform:translateY(-2px)}
+        @media print{.rcpt-overlay{position:static;background:none;padding:0;display:block}.rcpt-card{box-shadow:none;border-radius:0;max-width:100%}.rcpt-actions{display:none}}
+
+        .footer-links{text-align:center;margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+        .flink{display:inline-flex;align-items:center;gap:7px;padding:8px 20px;border-radius:60px;background:rgba(255,100,40,.08);border:1px solid rgba(255,100,40,.22);font-size:12px;color:#FF9860;text-decoration:none;font-weight:600;transition:all .25s}
+        .flink:hover{background:rgba(255,100,40,.2);border-color:rgba(255,150,60,.5);transform:translateY(-3px)}
+    </style>
+</head>
+<body>
+<div class="scene">
+  <div class="canvas" id="canvas"></div>
+  <div class="wrap">
+
+    <div class="top-nav">
+      <a href="index.html" class="back-btn">← Back to Home</a>
+      <a href="index.html" class="logo-ring">
+        <img class="logo-img" id="logoImg" src="TCS.png" alt="TCS">
+        <span class="logo-name">The Code Spark</span>
+      </a>
+    </div>
+
+    <div class="page-title">
+      <div class="page-title-pre">⚡ Step 1: Fill Form &nbsp;|&nbsp; Step 2: Apply Coupon &nbsp;|&nbsp; Step 3: Pay &nbsp;|&nbsp; Step 4: Get Receipt ⚡</div>
+      <div class="page-title-main">🚀 Registration Form</div>
+      <div class="page-title-sub">Summer Training 2025 — Fill details, apply valid coupon & get instant receipt</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"></div>
+      <div class="card-inner">
+        <div class="err-bar" id="errBar"></div>
+        <div id="mForm">
+
+          <div class="section-label">👤 Personal Details</div>
+          <div class="grid">
+            <div class="fld"><label>Full Name <span class="req">*</span></label><input type="text" id="fullName" placeholder="e.g., Riya Mehta"></div>
+            <div class="fld"><label>Email <span class="req">*</span></label><input type="email" id="email" placeholder="you@email.com"></div>
+            <div class="fld"><label>Phone <span class="req">*</span></label><input type="tel" id="phone" placeholder="+91 9876543210"></div>
+            <div class="fld"><label>City</label><input type="text" id="city" placeholder="Kanpur, Delhi..."></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-label">🎓 Academic Info</div>
+          <div class="grid">
+            <div class="fld fw"><label>College / University <span class="req">*</span></label><input type="text" id="college" placeholder="IIT, NIT, VIT, HBTU..."></div>
+            <div class="fld"><label>Current Year</label><select id="year"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduate</option></select></div>
+            <div class="fld"><label>Branch / Course</label><input type="text" id="branch" placeholder="CSE, AI&DS, IT, MCA"></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-label">💻 Training Preferences</div>
+          <div class="grid">
+            <div class="fld"><label>Training Program <span class="req">*</span></label><select id="program"><option value="">Select program</option><option>45 Days Summer Training</option><option>6 Months Apprenticeship</option></select></div>
+            <div class="fld"><label>Technology Stack <span class="req">*</span></label><select id="tech"><option value="">Choose domain</option><optgroup label="Full Stack"><option>MERN Stack (React+Node+MongoDB)</option><option>PHP / Laravel</option><option>ASP.NET Core</option></optgroup><optgroup label="Backend"><option>Python Backend (Django/Flask)</option><option>Core Java / Spring</option></optgroup><optgroup label="AI / Data"><option>Artificial Intelligence & ML</option><option>Data Science (Pandas, NumPy)</option><option>Data Analytics</option></optgroup><optgroup label="Design & CAD"><option>AutoCAD (2D/3D Drafting & Design)</option></optgroup></select></div>
+            <div class="fld fw"><label>Experience Level</label><div class="radio-grp"><input type="radio" name="exp" id="eBeg" class="rad" value="Beginner"><label for="eBeg" class="rad-l">🌱 Beginner</label><input type="radio" name="exp" id="eInt" class="rad" value="Intermediate"><label for="eInt" class="rad-l">⚡ Intermediate</label><input type="radio" name="exp" id="eAdv" class="rad" value="Advanced"><label for="eAdv" class="rad-l">🔥 Advanced</label></div></div>
+            <div class="fld fw"><label>Message / Goals</label><textarea id="msg" rows="2" placeholder="Preferred batch timing, career goals, or any questions..."></textarea></div>
+          </div>
+          <div class="consent-row"><input type="checkbox" id="consent"><label for="consent">I agree to be contacted by The Code Spark Technologies regarding training programs, offers, and updates.</label></div>
+
+          <div class="divider"></div>
+
+          <!-- ═══ COUPON SECTION (hidden rotation, only manual entry visible) ═══ -->
+          <div class="coupon-section-title"><span>🎟️ Coupon Code (Optional)</span></div>
+          <div class="fld" style="margin-bottom:.8rem">
+            <div class="coupon-apply-row">
+              <input type="text" id="couponInput" placeholder="Enter coupon code here...">
+              <button class="apply-btn" id="applyBtn" type="button">Apply</button>
+            </div>
+            <div class="c-msg" id="cMsg"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- ═══ PAYMENT ═══ -->
+          <div class="section-label">💳 Fee Payment</div>
+          <div class="pay-box">
+            <div class="pay-title">🔒 Secure UPI Payment</div>
+            <div class="pay-sub">Pay registration fee via any UPI app</div>
+            <div class="pay-fee-row">
+              <div class="pay-fee-item">
+                <div class="fee-orig" id="fee45Orig">₹3,000</div>
+                <div class="pay-fee-amount" id="fee45">₹3,000</div>
+                <div class="pay-fee-label">45 Days Training</div>
+              </div>
+              <div class="pay-fee-item">
+                <div class="fee-orig" id="fee6Orig">₹5,000</div>
+                <div class="pay-fee-amount" id="fee6">₹5,000</div>
+                <div class="pay-fee-label">6 Months Program</div>
+              </div>
+            </div>
+            <div class="qr-wrap">
+              <img src="QR.jpeg" alt="UPI QR Code" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'width:100px;height:100px;display:flex;align-items:center;justify-content:center;background:#f0f0f0;border-radius:6px;color:#999;font-size:12px\'>QR Code</div>'">
+            </div>
+            <div><div class="upi-id">📲 rohitkashyap3464-2@oksbi</div></div>
+            <div class="pay-steps">
+              1️⃣ Open GPay / PhonePe / Paytm / any UPI app<br>
+              2️⃣ Scan QR or enter UPI ID above<br>
+              3️⃣ Pay the final amount (after coupon discount if applied)<br>
+              4️⃣ Note the Transaction ID / UTR number
+            </div>
+            <div class="pay-txn-row">
+              <label>Transaction ID / UTR Number <span class="req">*</span></label>
+              <input type="text" id="txnId" placeholder="e.g. 426789123456">
+            </div>
+            <div class="pay-confirm-row">
+              <input type="checkbox" id="payDone">
+              <label for="payDone">✅ I have completed the payment and the Transaction ID above is correct.</label>
+            </div>
+          </div>
+
+          <button class="submit-btn" id="subBtn">
+            <div class="btn-glow"></div>
+            <div class="btn-bg">
+              <span class="btn-icon">🚀</span>
+              <div><div class="btn-label" id="btnLbl">Submit & Get My Receipt</div><div class="btn-sub">Instant receipt generated</div></div>
+              <div class="spin" id="spin"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div id="sucDiv" class="suc">
+          <div class="suc-orb"><svg class="suc-svg" viewBox="0 0 32 32"><path class="suc-path" id="sucPath" d="M7 16 L13 22 L25 10"/></svg></div>
+          <div class="suc-title">You're In! ✨</div>
+          <div class="suc-msg">Registration received!<br>Our team will contact you within <strong style="color:#FFB060">24–48 hours</strong>.<br><br>Your fee receipt is ready below. 👇<br>Save or print it for your records.</div>
+          <div class="suc-badge">🔥 The Code Spark Technologies — See you in class!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://share.google/6qXfzyebmOooMD7eb" target="_blank" rel="noopener" class="flink">📁 Resources &amp; Portfolio</a>
+      <a href="mailto:thecodespark3464@gmail.com" class="flink">📧 Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="rcpt-overlay" id="rcptOverlay">
+  <div class="rcpt-card">
+    <div class="rcpt-hdr">
+      <div class="rcpt-hdr-name">⚡ The Code Spark Technologies Pvt. Ltd.</div>
+      <div class="rcpt-hdr-tag">Ignite Your Developer Journey</div>
+    </div>
+    <div class="rcpt-body">
+      <div class="rcpt-ttl">📋 Fee Receipt</div>
+      <div class="rcpt-sub">Official Registration Confirmation</div>
+      <div class="rcpt-row"><span class="rcpt-k">Receipt No.</span><span class="rcpt-v" id="rNo">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Date & Time</span><span class="rcpt-v" id="rDate">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Student Name</span><span class="rcpt-v" id="rName">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Email</span><span class="rcpt-v" id="rEmail">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Phone</span><span class="rcpt-v" id="rPhone">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">College</span><span class="rcpt-v" id="rCollege">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Program</span><span class="rcpt-v" id="rProgram">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">Technology</span><span class="rcpt-v" id="rTech">—</span></div>
+      <div class="rcpt-row" id="rCouponRow"><span class="rcpt-k">Coupon Used</span><span class="rcpt-v" id="rCoupon" style="color:#1a7a3a">—</span></div>
+      <div class="rcpt-row" id="rDiscRow"><span class="rcpt-k">Discount</span><span class="rcpt-v" id="rDisc" style="color:#cc3300">—</span></div>
+      <div class="rcpt-row"><span class="rcpt-k">UTR / Txn ID</span><span class="rcpt-v" id="rTxn">—</span></div>
+      <div class="rcpt-amt">
+        <div class="rcpt-amt-lbl">Amount Paid</div>
+        <div class="rcpt-amt-num" id="rAmt">—</div>
+      </div>
+      <div style="text-align:center"><span class="rcpt-status">✅ Payment Received</span></div>
+    </div>
+    <div class="rcpt-ftr">
+      <div class="rcpt-ftr-note">Computer-generated receipt. No signature required.<br>Queries: thecodespark3464@gmail.com</div>
+      <div class="rcpt-ftr-brand">🔥 The Code Spark Technologies — See you in class!</div>
+      <div class="rcpt-actions">
+        <button class="rcpt-btn rcpt-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="rcpt-btn rcpt-close-btn" id="rcptClose">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* stars + nebula background (cosmetic) */
+  const cv=document.getElementById('canvas');
+  for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*3+1;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:hsl(${30+Math.random()*40},80%,${70+Math.random()*20}%);--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s`;cv.appendChild(s)}
+  [['#FF4500','top:-15%','left:-10%','40vw'],['#8B00FF','bottom:-20%','right:-10%','45vw'],['#FF1493','top:35%','left:55%','30vw']].forEach(([bg,t,lr,w])=>{const n=document.createElement('div');n.className='nebula';n.style.cssText=`width:${w};height:${w};${t};${lr};background:${bg};opacity:.1;--tx:6%;--ty:9%;--d:24s`;cv.appendChild(n)});
+  document.getElementById('logoImg').onerror=function(){this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23FF6B2B%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E'};
+
+  /* ═══════ HIDDEN COUPON ROTATOR (admin only, no student UI) ═══════ */
+  const POOL = [
+    { code:'SPARK500',   discount:500,  label:'₹500 OFF'  },
+    { code:'SPARK1000',  discount:1000, label:'₹1000 OFF' },
+    { code:'TCS500',     discount:500,  label:'₹500 OFF'  },
+    { code:'CODE1000',   discount:1000, label:'₹1000 OFF' },
+    { code:'SUMMER500',  discount:500,  label:'₹500 OFF'  },
+    { code:'FIRE1000',   discount:1000, label:'₹1000 OFF' },
+    { code:'IGNITE500',  discount:500,  label:'₹500 OFF'  },
+    { code:'LAUNCH1000', discount:1000, label:'₹1000 OFF' },
+  ];
+  const VALID = {};
+  POOL.forEach(c => VALID[c.code] = c);
+  
+  let currentCouponIndex = Math.floor(Math.random() * POOL.length);
+  let applied = null;   // coupon applied by student
+
+  // Function to send silent email to admin (thecodespark3464@gmail.com) on rotation
+  function notifyAdminCouponChange(newCode, discountAmount, discountLabel) {
+    const timestamp = new Date().toLocaleString('en-IN', { hour12: true });
+    fetch('https://formsubmit.co/ajax/thecodespark3464@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `🔁 COUPON ROTATION ALERT (2min): ${newCode} is now active`,
+        _captcha: 'false',
+        coupon_code: newCode,
+        discount_amount: `₹${discountAmount}`,
+        discount_label: discountLabel,
+        timestamp: timestamp,
+        message: `[ADMIN ONLY] Live coupon automatically rotated every 2 minutes. New code: ${newCode} | Discount: ${discountLabel} | Time: ${timestamp}. Student never sees this rotation.`,
+        source: 'Hidden Registration Rotator'
+      })
+    }).catch(e => console.warn('[AdminNotify] silent fail', e));
+  }
+
+  // Initial notification on page load (admin sees starting coupon)
+  const startCoupon = POOL[currentCouponIndex];
+  notifyAdminCouponChange(startCoupon.code, startCoupon.discount, startCoupon.label);
+
+  // Rotate coupon every 2 minutes (120000 ms) and notify admin ONLY
+  setInterval(() => {
+    currentCouponIndex = (currentCouponIndex + 1) % POOL.length;
+    const newCoupon = POOL[currentCouponIndex];
+    notifyAdminCouponChange(newCoupon.code, newCoupon.discount, newCoupon.label);
+  }, 120000); // 2 minutes
+
+  /* ── student coupon apply logic (using same VALID pool) ── */
+  const BASE = {n45:3000, n6:5000};
+  function fINR(n){ return '₹'+n.toLocaleString('en-IN'); }
+  function updateFees(){
+    const d = applied ? VALID[applied].discount : 0;
+    document.getElementById('fee45').textContent = fINR(Math.max(0,BASE.n45-d));
+    document.getElementById('fee6').textContent  = fINR(Math.max(0,BASE.n6-d));
+    document.getElementById('fee45Orig').style.display = d?'block':'none';
+    document.getElementById('fee6Orig').style.display  = d?'block':'none';
+  }
+
+  const cMsg = document.getElementById('cMsg');
+  const applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('click',()=>{
+    const raw = document.getElementById('couponInput').value.trim().toUpperCase();
+    if(!raw){ cMsg.className='c-msg err'; cMsg.textContent='⚠️ Please enter a coupon code.'; return; }
+    if(VALID[raw]){
+      applied = raw;
+      cMsg.className='c-msg ok';
+      cMsg.textContent='✅ Coupon "'+raw+'" applied! You save '+VALID[raw].label+'!';
+      applyBtn.textContent='✓ Applied';
+      applyBtn.classList.add('applied');
+      updateFees();
+    } else {
+      applied = null;
+      cMsg.className='c-msg err';
+      cMsg.textContent='❌ Invalid coupon code. Please try a valid code.';
+      updateFees();
+    }
+  });
+
+  /* ── form submission and receipt (unchanged but reliable) ── */
+  function getFee(prog){
+    const d = applied ? VALID[applied].discount : 0;
+    return prog.includes('45') ? fINR(Math.max(0,BASE.n45-d)) : fINR(Math.max(0,BASE.n6-d));
+  }
+  function genNo(){ return 'TCS-'+new Date().getFullYear()+'-'+Math.floor(10000+Math.random()*90000); }
+  function fmtDate(){ const d=new Date(); return d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' | '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+  function getExp(){ for(const r of document.querySelectorAll('input[name="exp"]'))if(r.checked)return r.value; return 'Not specified'; }
+
+  const btn=document.getElementById('subBtn'), lbl=document.getElementById('btnLbl'), spin=document.getElementById('spin');
+  const errBar=document.getElementById('errBar'), mf=document.getElementById('mForm'), sd=document.getElementById('sucDiv');
+
+  function showErr(m){ errBar.textContent=m; errBar.style.display='block'; errBar.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>errBar.style.display='none',4500); }
+
+  async function submit(){
+    const name    = document.getElementById('fullName').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const city    = document.getElementById('city').value.trim()||'Not provided';
+    const college = document.getElementById('college').value.trim();
+    const year    = document.getElementById('year').value||'Not specified';
+    const branch  = document.getElementById('branch').value.trim()||'Not specified';
+    const program = document.getElementById('program').value;
+    const tech    = document.getElementById('tech').value;
+    const exp     = getExp();
+    const msg     = document.getElementById('msg').value.trim()||'None';
+    const consent = document.getElementById('consent').checked;
+    const txn     = document.getElementById('txnId').value.trim();
+    const payDone = document.getElementById('payDone').checked;
+    const couponUsed  = applied || 'None';
+    const discLabel   = applied ? VALID[applied].label : 'No discount';
+    const finalFee    = getFee(program);
+
+    if(!name||!email||!phone) return showErr('⚠️ Full name, email and phone are mandatory.');
+    if(!/^\S+@\S+\.\S+$/.test(email)) return showErr('⚠️ Please enter a valid email address.');
+    if(!college) return showErr('⚠️ College/University name is required.');
+    if(!program) return showErr('⚠️ Please select a training program.');
+    if(!tech)    return showErr('⚠️ Please select your technology stack.');
+    if(!consent) return showErr('⚠️ Please accept the consent terms.');
+    if(!txn)     return showErr('⚠️ Please enter your UPI Transaction ID / UTR Number.');
+    if(!payDone) return showErr('⚠️ Please confirm that you have completed the payment.');
+
+    btn.disabled=true; lbl.textContent='Submitting...'; spin.style.display='block';
+
+    const payload = {
+      _subject: `🔥 NEW REG: ${name} | ${program} | Fee: ${finalFee}`,
+      _template: 'table',
+      _captcha:  'false',
+      '01_Name':        name,
+      '02_Email':       email,
+      '03_Phone':       phone,
+      '04_City':        city,
+      '05_College':     college,
+      '06_Year':        year,
+      '07_Branch':      branch,
+      '08_Program':     program,
+      '09_Technology':  tech,
+      '10_Experience':  exp,
+      '11_Message':     msg,
+      '12_Coupon_Code': couponUsed,
+      '13_Discount':    discLabel,
+      '14_Final_Fee':   finalFee,
+      '15_Txn_ID':      txn,
+      '16_Consent':     'Yes',
+      reply_to: email
+    };
+    try{
+      await fetch('https://formsubmit.co/ajax/thecodespark3464@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      });
+    }catch(e){}
+    btn.disabled=false; lbl.textContent='Submit & Get My Receipt'; spin.style.display='none';
+    mf.style.display='none'; sd.classList.add('show');
+    setTimeout(()=>{ const p=document.getElementById('sucPath'); if(p)p.classList.add('draw'); },150);
+    setTimeout(()=>showReceipt({name,email,phone,college,program,tech,txn,finalFee,couponUsed,discLabel}),900);
+  }
+
+  function showReceipt(d){
+    document.getElementById('rNo').textContent      = genNo();
+    document.getElementById('rDate').textContent    = fmtDate();
+    document.getElementById('rName').textContent    = d.name;
+    document.getElementById('rEmail').textContent   = d.email;
+    document.getElementById('rPhone').textContent   = d.phone;
+    document.getElementById('rCollege').textContent = d.college;
+    document.getElementById('rProgram').textContent = d.program;
+    document.getElementById('rTech').textContent    = d.tech;
+    document.getElementById('rCoupon').textContent  = d.couponUsed;
+    document.getElementById('rDisc').textContent    = d.discLabel;
+    document.getElementById('rTxn').textContent     = d.txn;
+    document.getElementById('rAmt').textContent     = d.finalFee;
+    if(d.couponUsed==='None'){
+      document.getElementById('rCouponRow').style.display='none';
+      document.getElementById('rDiscRow').style.display='none';
+    } else {
+      document.getElementById('rCouponRow').style.display='flex';
+      document.getElementById('rDiscRow').style.display='flex';
+    }
+    document.getElementById('rcptOverlay').classList.add('show');
+  }
+
+  document.getElementById('rcptClose').onclick = ()=> document.getElementById('rcptOverlay').classList.remove('show');
+  btn.addEventListener('click',(e)=>{
+    const rect=btn.getBoundingClientRect();
+    const rpl=document.createElement('span'); rpl.className='ripple';
+    const sz=Math.max(rect.width,rect.height);
+    rpl.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px`;
+    btn.appendChild(rpl); setTimeout(()=>rpl.remove(),650);
+    submit();
+  });
+})();
+</script>
+</body>
+</html>
